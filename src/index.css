@@ -1,0 +1,22 @@
+/* ============================================================================
+   @mad/ui — the MAD design system.
+
+   Import this AFTER `@import "tailwindcss"` in a consuming app's stylesheet:
+
+     @import "tailwindcss";
+     @import "@mad/ui/css";
+     @source "../node_modules/@mad/ui/src";
+
+   The `@source` line is required by Tailwind 4 so it scans this package's
+   components for utility classes; without it, classes used only inside
+   @mad/ui are stripped from the consuming app's build.
+
+   system.css holds the tokens, the `@theme inline` bridge that exposes them as
+   Tailwind utilities, the base layer and the component classes. It was lifted
+   out of madsportshub/app/globals.css on 23 Nov 2026 — verbatim, no edits — so
+   a diff against madsportshub/docs/reference-landing-page.html stays honest.
+   That reference file remains the single source of truth for the system; this
+   package is its distribution, not a fork of it.
+   ========================================================================= */
+
+@import "./system.css";

@@ -1,0 +1,547 @@
+/* ============================================================================
+   Design tokens — lifted verbatim from docs/reference-landing-page.html.
+   That file is the approved implementation of the design system; these values
+   are the source of truth for colour, type and space.
+
+   Phase 2a lifts the rest of its style block (type scale .d1/.d2/.d3, .btn,
+   .eyebrow, .field-* atmospheric backgrounds) and builds the ui/ primitives.
+   Tokens and base only here.
+   ========================================================================= */
+
+:root {
+  /* grounds */
+  --obsidian: #0a0a0b;
+  --onyx: #131316;
+  --graphite: #1f1f24;
+  --smoke: #2a2a31;
+  /* light movement */
+  --bone: #f2f1ef;
+  --bone-2: #e7e5e1;
+  --line: #d6d3ce;
+  /* action */
+  --red: #cc0000;
+  --red-deep: #8e0018;
+  /* refinement — gold is hairlines, small-caps labels and large numerals. Never a fill. */
+  --gold: #c8a34a;
+  --gold-light: #e0c88a;
+  --gold-dim: #7f6729;
+  --gold-line: rgba(200, 163, 74, 0.3);
+  /* text */
+  --fg: #f4f3f1;
+  --fg-dim: #a8a5a0;
+  --fg-ink: #0a0a0b;
+  --fg-ink-dim: #5a5751;
+  /* Fine print that has to clear AA on a RAISED surface as well as the page
+     ground. #7C7974 (used by .fineprint and .foot-note) is 4.56:1 on --obsidian
+     but only 4.28:1 on --onyx, so it fails the moment the same text sits inside
+     a card. This one is 5.46:1 on obsidian and 5.12:1 on onyx. Use it for any
+     muted text that might land on a surface. */
+  --fg-faint: #8a867f;
+
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  /**
+   * The headline face, from 11 Oct 2026. Display sizes only — body copy, UI and
+   * buttons stay on Archivo above.
+   *
+   * Archivo Expanded is wide, round and geometric, which read as modern-tech.
+   * That was a fair call when the hero was a hazy photograph of floodlights; it
+   * stopped being one when the hero became a floodlit stadium tunnel, and it
+   * never echoed the MAD wordmark, which is sharp and angular. Chivo is from the
+   * same foundry lineage, so it sits with Archivo without a cascade of fixes,
+   * and it is tighter and sharper — which also buys back a line of hero
+   * headline at the same size.
+   *
+   * NOTE FOR ANYONE TOUCHING .d1/.d2/.d3: Chivo has NO width axis. The
+   * `font-variation-settings: "wdth"` those classes carried is inert on it and
+   * has been removed rather than left to look meaningful. Archivo's width axis
+   * is still live everywhere else.
+   */
+  --headline: "Chivo", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
+
+  /* Mobile-first: 11vh of a phone screen is ~93px top AND bottom on every
+     section, which across eight sections is well over a thousand pixels of
+     pure gap. Generous whitespace is the design direction and it survives at
+     the desktop end of the clamp; on a phone it was just scrolling. */
+  --section-y: clamp(54px, 9vh, 168px);
+  --gutter: clamp(24px, 5vw, 64px);
+  --max-w: 1240px;
+  --max-read: 700px;
+
+  /* Semantic tokens — from docs/05-design-system.md, which defines them; the
+     reference page has no forms or state messaging so it never needed them.
+     State only, deliberately distinct from both brand accents.
+     --danger is what form errors use in Phase 3. */
+  --red-tint: #fbecec; /* light grounds only */
+  --positive: #2e9e6b;
+  --warning: #c08a2e;
+  --danger: #d64545;
+}
+
+/* Expose the tokens as Tailwind utilities (bg-obsidian, text-gold, font-display, …) */
+@theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-onyx: var(--onyx);
+  --color-graphite: var(--graphite);
+  --color-smoke: var(--smoke);
+  --color-bone: var(--bone);
+  --color-bone-2: var(--bone-2);
+  --color-line: var(--line);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dim: var(--gold-dim);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-ink: var(--fg-ink);
+  --color-fg-ink-dim: var(--fg-ink-dim);
+  --color-danger: var(--danger);
+  --color-positive: var(--positive);
+  --color-warning: var(--warning);
+
+  --font-display: var(--display);
+  --font-serif: var(--serif);
+}
+
+/* ---------- base ---------- */
+
+html {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--obsidian);
+  color: var(--fg);
+  /* Archivo at normal width by default; display classes widen to 110–125. */
+  font-family: var(--display);
+  font-variation-settings: "wdth" 100;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- layout helpers ---------- */
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.read {
+  max-width: var(--max-read);
+  margin-inline: auto;
+}
+
+section,
+.band {
+  padding-block: var(--section-y);
+}
+
+/* ============================================================================
+   Component classes — lifted verbatim from docs/reference-landing-page.html.
+   The React primitives in components/ui/ apply these; they don't re-derive the
+   styling in Tailwind, so the reference file stays the single source of truth.
+   ========================================================================= */
+
+/* ---------- type ---------- */
+
+/* The three display sizes, and the only places the headline face is used.
+   `wdth` is gone from all three — see the --headline note: Chivo has no width
+   axis, so those declarations did nothing and reading them would suggest the
+   face still widens. Sizes, line-heights and weights are unchanged, so this is
+   a change of face and nothing else. */
+/* .d1 carries more weight than .d2/.d3 deliberately, and a higher floor.
+   MEASURED AT A 390px PHONE: the old 34px floor was not a coincidence, it was
+   the binding constraint — 5.4vw resolves to 21px there, so the headline was
+   pinned at its minimum and still wrapping to four lines. It could not get
+   bigger, which is the thing that actually makes a hero land on first open.
+   700 rather than 600 is the honest version of "make it 3D" — presence from
+   weight, not from an extrusion that would fight the tunnel behind it and put
+   light edges on glyphs sitting over floodlights.
+
+   THE 40px FLOOR IS A MEASURED CEILING, NOT A PREFERENCE, AND IT DEPENDS ON
+   THE HEADLINE STAYING SHORT. It was 34px while the hero ran 15 words, where
+   raising it was tried and reverted — 36px broke 360px phones and 38px broke
+   360 and 375. Shortening the headline to 11 words (see HeroCopy.tsx) moved
+   the ceiling. Line counts for the CURRENT headline, text column = phone
+   width minus the 24px gutters:
+
+     size     320 (SE1)   360 (Android)   375 (SE2/3)   390 (iPhone)   430
+     34px       4 lines      3 lines        3 lines       3 lines       3
+     38px       4            4              4             3             3
+     40px       4            4              4             4             3
+     42px       4            4              4             4             3
+     44px       5  <- breaks
+
+   44px is where the narrowest phone tips to five lines, so 42 is the true
+   ceiling and 40 leaves a margin — these numbers come from one browser on one
+   platform, and font rendering varies enough that sitting on the cliff edge
+   is not worth 2px.
+
+   IF THE HEADLINE EVER GETS LONGER AGAIN, THIS FLOOR HAS TO COME BACK DOWN.
+   Re-measure rather than assuming it still fits. */
+.d1 {
+  font-family: var(--headline);
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 1.03;
+  letter-spacing: -0.018em;
+  font-weight: 700;
+}
+/* Tighter tracking only where the clamp floor binds and the wrap is tightest.
+   This is what buys the 320px improvement; desktop keeps -0.018em, correct at
+   72px. */
+@media (max-width: 700px) {
+  .d1 {
+    letter-spacing: -0.030em;
+  }
+}
+.d2 {
+  font-family: var(--headline);
+  font-size: clamp(29px, 3.8vw, 50px);
+  line-height: 1.09;
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+.d3 {
+  font-family: var(--headline);
+  font-size: clamp(20px, 2.1vw, 26px);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  font-weight: 600;
+}
+.lead {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.62;
+  color: var(--fg-dim);
+}
+/* Bodoni. Large figures and pull quotes ONLY — roughly four uses on the whole
+   landing page. More than that and it reads as costume. */
+.num {
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* ---------- eyebrow ---------- */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 26px;
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  flex: none;
+}
+/* Gold on a light ground fails contrast (~2.3:1) — --gold-dim is the fix. */
+.on-light .eyebrow {
+  color: var(--gold-dim);
+}
+.on-light .eyebrow::before {
+  background: var(--gold-dim);
+}
+
+/* ---------- section heading ---------- */
+
+.sec-head {
+  max-width: 760px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.sec-head.mid {
+  margin-inline: auto;
+  text-align: center;
+}
+.sec-head.mid .eyebrow {
+  justify-content: center;
+}
+.sec-head h2 {
+  margin-bottom: 18px;
+}
+.sec-head p {
+  color: var(--fg-dim);
+}
+.on-light .sec-head p {
+  color: var(--fg-ink-dim);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 17px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--display);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn:hover {
+  background: var(--red-deep);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--gold-line);
+  color: var(--fg);
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+}
+.on-light .btn-ghost {
+  color: var(--fg-ink);
+  border-color: rgba(127, 103, 41, 0.4);
+}
+.on-light .btn-ghost:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold-dim);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---------- atmospheric image fields ----------
+   Placeholders standing in for photography. Replace each with a real
+   dark-graded image; keep the scrim and the gold corner label. */
+
+.field {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  isolation: isolate;
+}
+.field::after {
+  /* fine grain + vignette */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.014) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(120% 90% at 50% 45%, transparent 40%, rgba(6, 6, 8, 0.62) 100%);
+}
+.field-lights {
+  background: radial-gradient(46% 30% at 18% 14%, rgba(224, 200, 138, 0.2), transparent 62%),
+    radial-gradient(40% 26% at 74% 10%, rgba(224, 200, 138, 0.15), transparent 64%),
+    radial-gradient(34% 22% at 46% 6%, rgba(224, 200, 138, 0.12), transparent 60%),
+    radial-gradient(95% 62% at 50% 128%, rgba(204, 0, 0, 0.13), transparent 70%),
+    linear-gradient(180deg, #181a20 0%, #0d0d10 56%, #08080a 100%);
+}
+.field-turf {
+  background: repeating-linear-gradient(
+      99deg,
+      rgba(255, 255, 255, 0.022) 0 44px,
+      transparent 44px 88px
+    ),
+    radial-gradient(72% 46% at 50% -6%, rgba(200, 163, 74, 0.13), transparent 66%),
+    linear-gradient(180deg, #12141a 0%, #0a0a0b 100%);
+}
+.field-dusk {
+  background: linear-gradient(
+      180deg,
+      rgba(224, 200, 138, 0.17) 0%,
+      rgba(142, 0, 24, 0.14) 26%,
+      transparent 58%
+    ),
+    radial-gradient(60% 40% at 76% 18%, rgba(204, 0, 0, 0.1), transparent 66%),
+    linear-gradient(180deg, #15141a 0%, #0a0a0b 100%);
+}
+.field-lines {
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 78px
+    ),
+    radial-gradient(80% 55% at 50% 110%, rgba(200, 163, 74, 0.12), transparent 70%),
+    linear-gradient(180deg, #101218 0%, #0a0a0b 100%);
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 34%, rgba(10, 10, 11, 0.8) 100%);
+  transition: background 0.2s ease;
+}
+/* Deeper scrim for the Proof card ONLY.
+   Its screenshot changed from a poster frame (dark, gold bloom low down) to a
+   frame of the hero video mid-play, whose bottom third is sunlit infield dirt.
+   Measured through the stock scrim against composited pixels, the caption drops
+   to 4.38:1 at 390px — an AA failure — where the old frame gave 4.60:1. At
+   .90/28% it measures 6.12:1 at the worst width.
+   Scoped deliberately: the global .scrim above is the value every other image
+   card on the site was measured against, so it must not move. If the Proof
+   screenshot is replaced again, re-measure — that is twice this slot has
+   flipped the result. */
+.proof-media .scrim {
+  background: linear-gradient(180deg, transparent 28%, rgba(10, 10, 11, 0.9) 100%);
+}
+/* Top scrim behind the gold corner label, photographs only.
+   Not in the reference page because that page has no photographs — the gradient
+   placeholders are darkest at the top, so the label never needed protecting. A
+   real frame is lit wherever it's lit: the scorebook's bench puts 11px gold at
+   4.03:1 without this. Scoped with :has() so it only applies to a card that
+   actually carries a label, which also keeps it off the hero. */
+.field-photo:has(.field-label)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0.7) 0%, rgba(10, 10, 11, 0) 60%);
+}
+/* The front-end build card shows a screenshot of a real club site, and that
+   site has its own wordmark in its top-left corner — exactly where our gold
+   label sits. The stock top scrim leaves the label at 2.69:1 over their white
+   wordmark. Holding it at 0.85 across the top twelfth, before the same fade,
+   puts it at 5.8:1. Scoped to the build cards so the Services cards, measured
+   against their own frames, keep the lighter treatment. */
+.build-card .field-photo:has(.field-label)::before {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 11, 0.85) 0%,
+    rgba(10, 10, 11, 0.85) 12%,
+    rgba(10, 10, 11, 0) 55%
+  );
+}
+.field-label {
+  position: absolute;
+  z-index: 2;
+  top: 26px;
+  left: 26px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.field-body {
+  position: absolute;
+  z-index: 2;
+  inset: auto 26px 26px 26px;
+}
+/* Hover lightens the scrim slightly — never a scale transform on something large. */
+a:hover > .field > .scrim,
+.field-interactive:hover .scrim {
+  background: linear-gradient(180deg, transparent 40%, rgba(10, 10, 11, 0.68) 100%);
+}
+.field-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- surface card ---------- */
+
+.surface {
+  background: var(--onyx);
+  border: 1px solid var(--graphite);
+  border-radius: 16px;
+  padding: clamp(28px, 3vw, 40px);
+}
+/* Featured gets a gold hairline and nothing else — no ribbon, no scale. */
+.surface-featured {
+  border-color: var(--gold);
+}
+.on-light .surface {
+  background: #fff;
+  border-color: var(--line);
+}
+.on-light .surface-featured {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+/* ---------- light movement ---------- */
+
+/* The dark/light seam is a HARD CUT, deliberately, and it was tried the other
+   way on 12 Oct 2026. An 80px ramp into --bone above this section was built,
+   looked at, and reverted: at full page width it reads as a grey smear rather
+   than a transition, and because it has to be positioned over the preceding
+   section it dims the bottom of the Proof screenshot it passes across. It is
+   the same failure LightAdjust's header describes — the in-between state of a
+   dark-to-light interpolation is mid-grey, where neither palette belongs.
+   The crisp edge is doing real work: it is the one tonal event on the page and
+   softening it costs more than it buys. The hand-off that needed help was the
+   one out of the hero, and that is what Interlude fixes. */
+.on-light {
+  background: var(--bone);
+  color: var(--fg-ink);
+}
+.on-light .lead {
+  color: var(--fg-ink-dim);
+}
+
+/* Secondary text that follows the ground it's on. --fg-dim is a dark-ground
+   token; using it on --bone washes out to an unreadable grey. */
+.muted {
+  color: var(--fg-dim);
+}
+.on-light .muted {
+  color: var(--fg-ink-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
