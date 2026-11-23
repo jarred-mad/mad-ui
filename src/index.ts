@@ -7,6 +7,10 @@
  */
 
 export { Button } from './Button'
+export { Logo } from './Logo'
+export { EcosystemNav } from './EcosystemNav'
+export { PROPERTIES } from './properties'
+export type { Property, PropertyId } from './properties'
 export { Eyebrow } from './Eyebrow'
 export { SectionHeading } from './SectionHeading'
 export { SurfaceCard } from './SurfaceCard'

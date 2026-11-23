@@ -40,6 +40,9 @@ repo those become a real dependency and **no call site changes**.
 | `SectionHeading` | eyebrow + statement + lead, optionally centred |
 | `SurfaceCard` | onyx fill, graphite hairline. `featured` adds a gold border and nothing else |
 | `ImageField` | atmospheric placeholder standing in for photography |
+| `Logo` | the wordmark plus a property name. `word` is a prop; the asset is served from each property's own `public/` |
+| `EcosystemNav` | the thin cross-property bar above the masthead |
+| `PROPERTIES` | the five properties and their canonical URLs |
 
 Primitives **apply** the component classes; they never re-derive the styling in
 Tailwind. That is what keeps the reference file authoritative.
@@ -81,10 +84,27 @@ axis ranges belong in its `<head>`:
 <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400..900;1,400..900&family=Archivo:ital,wdth,wght@0,62..125,400..700;1,62..125,400..700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet" />
 ```
 
-## Not in here yet
+## EcosystemNav
 
-`Logo` and `EcosystemNav` — the cross-property bar every mockup shows. Both are
-deliberately held back: madsportshub's `Logo` is coupled to its own `lib/config/site`
-and the `.logo` classes still sit in that app's section CSS. They land in the next
-commit, once they can move without touching the cascade that was just proven
-identical.
+```tsx
+<EcosystemNav current="hub" aside={<a href="/login">Login</a>} />
+```
+
+Wayfinding, not navigation. It sits above the property's own masthead at 13px in
+`--fg-faint`, and if it reads as loudly as the nav beneath it, it is wrong.
+
+The property you are on renders as a `<span>`, not an `<a>` — a link to the page
+you are already on is a dead control. Gold and 600 weight mark it instead.
+
+`PROPERTIES` holds the canonical URL for each property, and the redirect
+directions are **not** consistent: three apexes 308 to `www`, madsportshub runs
+the opposite way (`www` 308s to the apex), and the academy has no `www` at all.
+They are written out rather than generated so no cross-property click pays for a
+redirect hop. See the comment in `properties.ts` before changing one.
+
+## Status
+
+`Logo` and `EcosystemNav` are **type-checked but not yet rendered anywhere**.
+madsportshub still uses its own masthead; the bar gets its first real render on
+socalmaddawgs in Phase 1, which is the intended proving ground. Treat the
+spacing and the mobile overflow behaviour as unverified until then.

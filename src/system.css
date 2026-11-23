@@ -545,3 +545,54 @@ a:hover > .field > .scrim,
   }
 }
 
+
+/* ============================================================================
+   Cross-property chrome — the lockup and the ecosystem bar.
+
+   .logo moved here from madsportshub's section CSS on 23 Nov 2026, verbatim.
+   It sits earlier in the cascade than it used to; that is safe because the one
+   rule that overrides it, `.mast .logo` in the 44px tap-target pass, is
+   specificity 0,2,0 and wins on specificity rather than on order.
+   ========================================================================= */
+
+/* ---------- lockup ---------- */
+.logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg);
+  font-size:17px; font-weight:600; letter-spacing:.02em; font-variation-settings:'wdth' 112}
+/* The wordmark carries "MAD"; .logo-word carries the rest. Sized by height so
+   the mark's cap height sits just above the type's, which is what makes a
+   lockup read as one unit rather than an image next to a word. */
+.logo-mark{height:24px; width:auto; flex:none; display:block}
+.logo-word{line-height:1}
+
+/* ---------- ecosystem bar ----------
+   The thin strip above the masthead carrying the five MAD properties. It is
+   wayfinding, not navigation: 13px, --fg-faint, no weight, so it never competes
+   with the site's own nav directly beneath it. --fg-faint rather than --fg-dim
+   because this bar sits on --onyx as often as on --obsidian, and --fg-dim fails
+   AA on the raised ground. */
+.eco{background:var(--onyx); border-bottom:1px solid var(--graphite);
+  font-size:13px; line-height:1}
+.eco-in{display:flex; align-items:center; justify-content:space-between; gap:20px;
+  padding-block:9px; flex-wrap:wrap}
+.eco-list{display:flex; align-items:center; gap:4px; margin:0; padding:0; list-style:none;
+  flex-wrap:wrap}
+.eco-link{display:inline-flex; align-items:center; padding:7px 10px; border-radius:6px;
+  color:var(--fg-faint); text-decoration:none; letter-spacing:.01em;
+  transition:color .2s ease, background .2s ease}
+.eco-link:hover{color:var(--fg); background:rgba(255,255,255,.04)}
+/* The property you are already on. Gold as a label, which is the use the system
+   allows — never a fill, and the weight does the work. */
+.eco-link[aria-current="page"]{color:var(--gold); font-weight:600}
+.eco-link[aria-current="page"]:hover{background:none}
+.eco-aside{display:flex; align-items:center; gap:10px; color:var(--fg-faint)}
+
+/* Below 640px the five labels wrap to three lines and push the masthead down
+   the fold. Scroll them instead — the bar is secondary, so losing the overflow
+   edge costs less than losing the hero. */
+@media (max-width:640px){
+  .eco-in{flex-wrap:nowrap}
+  .eco-list{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch}
+  .eco-list::-webkit-scrollbar{display:none}
+  .eco-link{white-space:nowrap}
+}
