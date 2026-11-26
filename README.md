@@ -43,6 +43,13 @@ repo those become a real dependency and **no call site changes**.
 | `Logo` | the wordmark plus a property name. `word` is a prop; the asset is served from each property's own `public/` |
 | `EcosystemNav` | the thin cross-property bar above the masthead |
 | `PROPERTIES` | the five properties and their canonical URLs |
+| `dashboard.css` | operating-surface classes for the dashboards below; every class has an `.on-light` variant |
+| `StatTile` | small-caps gold label, serif numeral, optional up/down/flat delta and a hint |
+| `Badge` | status pill: neutral, positive, warning, danger, gold (hairline) or red (the one fill, for counts) |
+| `Toggle` | `role="switch"` button; on = red track. Client component |
+| `DataTable` | typed columns and rows; rows stack into label/value cards under 640px |
+| `QueueRow` | one item in an approval queue (`<ul className="queue">`): media, title, meta, actions, red "new" dot |
+| `AssistPanel` | AI draft card with a fixed "nothing is sent until you approve it" note |
 
 Primitives **apply** the component classes; they never re-derive the styling in
 Tailwind. That is what keeps the reference file authoritative.

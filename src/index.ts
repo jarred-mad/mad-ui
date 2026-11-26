@@ -16,3 +16,13 @@ export { SectionHeading } from './SectionHeading'
 export { SurfaceCard } from './SurfaceCard'
 export { ImageField } from './ImageField'
 export type { FieldVariant } from './ImageField'
+
+// Dashboard primitives (26 Nov 2026) — styles in dashboard.css
+export { StatTile } from './StatTile'
+export { Badge } from './Badge'
+export type { BadgeTone } from './Badge'
+export { Toggle } from './Toggle'
+export { DataTable } from './DataTable'
+export type { Column } from './DataTable'
+export { QueueRow } from './QueueRow'
+export { AssistPanel } from './AssistPanel'
